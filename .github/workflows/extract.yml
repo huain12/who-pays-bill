@@ -12,13 +12,13 @@ jobs:
         run: |
           set -e
           mkdir -p /tmp/site
-          unzip -q -o who-pays-bill.zip -d /tmp/site
+          unzip -q -o who-pays-bill-ads-heavy.zip -d /tmp/site
           index=$(find /tmp/site -maxdepth 3 -name index.html | awk '{print gsub(/\//,"/"), $0}' | sort -n | head -1 | cut -d' ' -f2-)
           echo "Found index: $index"
           test -n "$index"
           src=$(dirname "$index")
           cp -a "$src"/. .
-          rm -f who-pays-bill.zip
+          rm -f who-pays-bill-ads-heavy.zip
           find . -path ./.git -prune -o -type f -print | sort
       - name: Commit extracted files
         run: |
